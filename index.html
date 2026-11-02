@@ -1289,7 +1289,7 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
       </div>
 
       <h3>Bootstrap Confidence Intervals</h3>
-      <p>MedModr computes bootstrap confidence intervals for conditional and indirect effects using up to 10,000 resamples with either the Percentile or Bias-Corrected (BC) method. Bootstrap standard errors and confidence intervals are provided for all applicable estimates. The application uses the Mulberry32 pseudorandom number generator with a fixed seed (default = 12345), ensuring fully reproducible results across operating systems, browsers, and devices.</p>
+      <p>MedModr computes bootstrap confidence intervals for conditional and indirect effects using up to 10,000 resamples with either the Percentile or Bias-Corrected (BC) method. Bootstrap standard errors and confidence intervals are provided for all applicable estimates. The application now uses the <strong>Mersenne Twister (MT19937) pseudorandom number generator</strong> with a fixed seed (default = 12345), ensuring fully reproducible results across operating systems, browsers, and devices.</p>
 
       <h3>Interactive Path Diagrams</h3>
       <p>Auto-generated SVG path diagrams with coefficient overlays are available for applicable models. Users can toggle color schemes, show or hide values and p-values, switch between unstandardized (b) and standardized (β) coefficients, rename variables, and export diagrams as high-resolution PNG or SVG for publication.</p>
@@ -1298,7 +1298,7 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
       <p>Interactive Canvas-based simple slopes plots are available for applicable moderation and moderated mediation models, displaying the moderator's effect. Users can export plots as high-resolution PNG files for publication.</p>
 
       <h3>Moderator Probing Strategy</h3>
-      <p>For all moderation and moderated mediation models, users can choose between two probing strategies for the moderator: <strong>Mean ± 1 SD</strong> (the default) and <strong>Percentile (16th / 50th / 84th)</strong>. The percentile strategy is recommended when the moderator is skewed or non-normally distributed. The selected strategy is applied consistently across conditional effects tables, simple slopes plots, summary paragraphs, and indices of moderated mediation where applicable.</p>
+      <p>For all moderation and moderated mediation models, users can choose between two probing strategies for the moderator: <strong>Percentile (16th / 50th / 84th)</strong> (the default) and <strong>Mean ± 1 SD</strong>. The percentile strategy is robust to skewed or non-normally distributed moderators, while Mean ± 1 SD remains available from the Moderator Values menu. Binary moderators are always evaluated at 0 and 1. The selected strategy is applied consistently across conditional effects tables, simple slopes plots, summary paragraphs, bootstrap confidence intervals, and indices of moderated mediation where applicable.</p>
 
       <h3>Missing Data Handling</h3>
       <p>Seven imputation methods are available for managing incomplete data: mean, median, mode, Predictive Mean Matching (PMM), hot-deck imputation, regression-based imputation, and the Expectation-Maximization (EM) algorithm. The application also supports custom missing-value codes (e.g., −999 and NA) and listwise deletion, providing flexible options for handling missing data according to the requirements of the analysis.</p>
@@ -1570,7 +1570,7 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
     <li><strong>M</strong> — Assign <strong>all</strong> mediators to the <strong>M</strong> box for every model. The app automatically detects the number of mediators and configures the appropriate parallel or serial structure.</li>
   </ul>
   <p style="margin-top: 6px;">You can add any number of <strong>covariates (Cov)</strong> to control for confounding variables in all analysis types.</p>
-  <p style="margin-top: 6px;"><strong>Moderator Probing:</strong> For moderation and moderated mediation models, you can choose between <strong>Mean ± 1 SD</strong> (default) and <strong>Percentile (16th / 50th / 84th)</strong> probing. This option is not available for pure mediation models (Models 4, 6, 80, 81, and 82), which do not involve a moderator.</p>
+  <p style="margin-top: 6px;"><strong>Moderator Probing:</strong> For moderation and moderated mediation models, you can choose between <strong>Percentile (16th / 50th / 84th)</strong> (default) and <strong>Mean ± 1 SD</strong> probing. This option is not available for pure mediation models (Models 4, 6, 80, 81, and 82), which do not involve a moderator.</p>
 </div>
 
       <h2 id="tutorial">Video Tutorial</h2>
@@ -1607,7 +1607,7 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
     <tr>
       <td><strong>v3.0</strong> <span class="badge badge-green">Latest</span></td>
       <td style="white-space:nowrap;">October 2026</td>
-      <td>Expanded library to <strong>92 PROCESS models</strong> (Models 1–92), including new serial mediation moderation models (83–92). Standardized Variable Assignment labels to X, M, Y, W/Z, and Cov, with all mediators assigned to a single <strong>M</strong> box. Added a <strong>Percentile (16th / 50th / 84th)</strong> moderator probing option alongside the default Mean ± 1 SD, and improved computational efficiency and variable handling. Also added <strong>regression diagnostics</strong>, a <strong>Fit Model</strong> tool for custom regressions, <strong>robust standard errors (HC0&ndash;HC4)</strong>, <strong>adjustable decimal places (1&ndash;10)</strong>, <strong>pairwise comparison of indirect effects</strong>, and <strong>keyboard shortcuts</strong>.
+      <td>Expanded library to <strong>92 PROCESS models</strong> (Models 1–92), including new serial mediation moderation models (83–92). Standardized Variable Assignment labels to X, M, Y, W/Z, and Cov, with all mediators assigned to a single <strong>M</strong> box. Made <strong>Percentile (16th / 50th / 84th)</strong> the default moderator probing option, with Mean ± 1 SD still available, switched bootstrap resampling to the <strong>Mersenne Twister (MT19937)</strong> random number generator, corrected bootstrap standard errors and confidence intervals across all mediation, moderation, and moderated mediation models, and improved computational efficiency and variable handling. Also added <strong>regression diagnostics</strong>, a <strong>Fit Model</strong> tool for custom regressions, <strong>robust standard errors (HC0&ndash;HC4)</strong>, <strong>adjustable decimal places (1&ndash;10)</strong>, <strong>pairwise comparison of indirect effects</strong>, and <strong>keyboard shortcuts</strong>.
 </td>
       <td style="text-align:center;"><a href="https://archive.org/download/version-1_202606/MedModr%20%28v3.0%29.zip" class="btn-download">Download</a></td>
     </tr>
