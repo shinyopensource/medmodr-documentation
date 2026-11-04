@@ -1255,7 +1255,7 @@ MedModr was developed in response to these challenges. It is a <strong>peer-revi
 </p>
 
 <p>
-Beyond accessibility, MedModr implements analytical models equivalent to those available in the PROCESS macro, encompassing mediation, moderation, and a wide range of moderated mediation variants. It generates comprehensive outputs, including regression tables, bootstrap standard errors and confidence intervals, standardized and unstandardized coefficients, interactive path diagrams, and simple slopes plots for applicable models. Built-in data screening, missing-data imputation, and dummy-coding capabilities further streamline the research workflow, from data preparation to the generation of publication-ready results. Regression diagnostics, a custom regression builder, robust standard errors, adjustable decimal places, and pairwise comparisons of indirect effects are also available.
+Beyond accessibility, MedModr implements analytical models equivalent to those available in the PROCESS macro, encompassing mediation, moderation, and a wide range of moderated mediation variants. It generates comprehensive outputs, including regression tables, bootstrap standard errors and confidence intervals, standardized and unstandardized coefficients, interactive path diagrams, and an interaction plot for simple moderation (Model 1). Built-in data screening, missing-data imputation, and dummy-coding capabilities further streamline the research workflow, from data preparation to the generation of publication-ready results. Regression diagnostics, a custom regression builder, robust standard errors, adjustable decimal places, and pairwise comparisons of indirect effects are also available.
 </p>
 
       <div class="infobox" id="zoomTip">
@@ -1294,11 +1294,11 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
       <h3>Interactive Path Diagrams</h3>
       <p>Auto-generated SVG path diagrams with coefficient overlays are available for applicable models. Users can toggle color schemes, show or hide values and p-values, switch between unstandardized (b) and standardized (β) coefficients, rename variables, and export diagrams as high-resolution PNG or SVG for publication.</p>
 
-      <h3>Simple Slopes Visualization</h3>
-      <p>Interactive Canvas-based simple slopes plots are available for applicable moderation and moderated mediation models, displaying the moderator's effect. Users can export plots as high-resolution PNG files for publication.</p>
+      <h3>Interaction Plot</h3>
+      <p>An interactive Canvas-based interaction plot is available for <strong>simple moderation (Model 1) only</strong>, displaying how the moderator W changes the effect of X on Y. Other moderation and moderated mediation models do not produce an interaction plot. Users can export the plot as a high-resolution PNG file for publication.</p>
 
       <h3>Moderator Probing Strategy</h3>
-      <p>For all moderation and moderated mediation models, users can choose between two probing strategies for the moderator: <strong>Percentile (16th / 50th / 84th)</strong> (the default) and <strong>Mean ± 1 SD</strong>. The percentile strategy is robust to skewed or non-normally distributed moderators, while Mean ± 1 SD remains available from the Moderator Values menu. Binary moderators are always evaluated at 0 and 1. The selected strategy is applied consistently across conditional effects tables, simple slopes plots, summary paragraphs, bootstrap confidence intervals, and indices of moderated mediation where applicable.</p>
+      <p>For all moderation and moderated mediation models, users can choose between two probing strategies for the moderator: <strong>Percentile (16th / 50th / 84th)</strong> (the default) and <strong>Mean ± 1 SD</strong>. The percentile strategy is robust to skewed or non-normally distributed moderators, while Mean ± 1 SD remains available from the Moderator Values menu. Binary moderators are always evaluated at 0 and 1. The selected strategy is applied consistently across conditional effects tables, the interaction plot (Model 1), summary paragraphs, bootstrap confidence intervals, and indices of moderated mediation where applicable.</p>
 
       <h3>Missing Data Handling</h3>
       <p>Seven imputation methods are available for managing incomplete data: mean, median, mode, Predictive Mean Matching (PMM), hot-deck imputation, regression-based imputation, and the Expectation-Maximization (EM) algorithm. The application also supports custom missing-value codes (e.g., −999 and NA) and listwise deletion, providing flexible options for handling missing data according to the requirements of the analysis.</p>
@@ -1446,7 +1446,7 @@ Beyond accessibility, MedModr implements analytical models equivalent to those a
     </tr>
   </thead>
 <tbody>
-  <tr><td><strong>Simple moderation (W moderates X→Y)</strong></td><td style="text-align:center;">1</td><td>X, Y, W</td><td>Does W change the effect of X on Y? Includes the X×W interaction and simple slopes.</td></tr>
+  <tr><td><strong>Simple moderation (W moderates X→Y)</strong></td><td style="text-align:center;">1</td><td>X, Y, W</td><td>Does W change the effect of X on Y? Includes the X×W interaction and an interaction plot (available for Model 1 only).</td></tr>
 
   <tr><td><strong>W and Z moderate X→Y</strong></td><td style="text-align:center;">2</td><td>X, Y, W, Z</td><td>Two separate moderators, W and Z. Includes X×W and X×Z interactions.</td></tr>
 
