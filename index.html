@@ -996,7 +996,111 @@
       padding: 2px 7px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
       background: var(--surface); color: var(--text); white-space: nowrap;
     }
-</style>
+
+    /* Balanced page gutters and straight content edges. */
+    html { scrollbar-gutter: stable both-edges; }
+    body { width: 100%; margin: 0; }
+    #container { width: 100%; margin-inline: auto; }
+    #main { width: 100%; max-width: none; min-width: 0; overflow-wrap: anywhere; }
+    #main .page-description { max-width: none; }
+    #main p, #main li { text-align: justify; text-justify: inter-word; }
+    #main .page-meta, #main .figure-caption { text-align: left; }
+    #main .figure-caption { text-align: center; }
+    #main table, #main .table-scroll, #main .figure, #main .infobox,
+    #main .citation-card, #main pre, #main .step-chip,
+    #main div[style*="border-radius"] { border-radius: 0; }
+    #main .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+    #main table { width: 100%; }
+    #main table:not(.pkg-meta) th { white-space: normal; }
+    #main .table-scroll table { max-width: none; }
+    #main pre { max-width: 100%; }
+    @media (max-width: 1024px) {
+      #container, #header, #stickyNav, #footer { padding-inline: 24px; }
+    }
+    @media (max-width: 768px) {
+      #container, #header, #stickyNav, #footer { padding-inline: 18px; }
+    }
+    @media (max-width: 480px) {
+      #container, #header, #stickyNav, #footer { padding-inline: 14px; }
+    }
+
+
+    /* Keep the right-hand navigation flat; retain scrolling without a visible thumb. */
+    #sidebar {
+      background: var(--bg);
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    #sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    #sidebar .sidebar-section, #sidebar .sidebar-toc,
+    #sidebar .sidebar-title, #sidebar .appearance-panel,
+    #sidebar .sidebar-toc a, #sidebar .ap-radio {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    #sidebar .sidebar-toc { overflow-wrap: anywhere; }
+    html { scrollbar-gutter: auto; }
+    html::-webkit-scrollbar-track { background: var(--bg); }
+    html::-webkit-scrollbar-thumb { border-radius: 0; }
+
+
+    /* Prevent the closed off-canvas menu from casting a shadow onto the page. */
+    .mobile-nav-drawer:not(.open) {
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: none;
+      border-left: 0;
+    }
+    .mobile-nav-drawer.open { visibility: visible; pointer-events: auto; }
+    html, body { border-radius: 0; box-shadow: none; }
+    html { scrollbar-gutter: stable both-edges; }
+    /* Match the outer gutters without a rounded browser scrollbar thumb. */
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+
+
+    #offlineAnalysis { scroll-margin-top: 70px; }
+  
+    /* Keep all six title action buttons on one line. */
+    .title-actions {
+      display: flex; flex-wrap: nowrap; align-items: center;
+      gap: 5px; width: 100%; max-width: 100%; min-width: 0;
+      overflow-x: auto; scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .title-actions { scrollbar-width: thin; }
+    .title-actions .btn {
+      flex: 0 0 auto; white-space: nowrap;
+      padding: 7px 8px; gap: 4px;
+      font-size: clamp(11px, 0.9vw, 13px);
+    }
+  
+    /* Fit every table column within the available content width. */
+    #main .table-scroll table { width: 100%; min-width: 0; max-width: 100%; table-layout: auto; }
+    #main .table-scroll th, #main .table-scroll td {
+      padding: 10px 9px; white-space: normal; overflow-wrap: anywhere; word-break: normal; line-height: 1.6;
+    }
+    #main #version + .table-scroll table { table-layout: auto; }
+    #main #version + .table-scroll :is(th, td):nth-child(1),
+    #main #version + .table-scroll :is(th, td):nth-child(2),
+    #main #version + .table-scroll :is(th, td):nth-child(4) { width: 1%; white-space: nowrap; overflow-wrap: normal; }
+    #main #version + .table-scroll .badge { margin-left: 3px; white-space: nowrap; }
+    #main #version + .table-scroll .btn-download { white-space: nowrap; }
+    @media (max-width: 700px) {
+      #main #version + .table-scroll table, #main #version + .table-scroll tbody { display: block; }
+      #main #version + .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #main #version + .table-scroll tr { display: block; padding: 10px; border-bottom: 1px solid var(--border); }
+      #main #version + .table-scroll tr:last-child { border-bottom: 0; }
+      #main #version + .table-scroll tbody td:nth-child(n) { display: block; width: 100%; min-width: 0; white-space: normal; text-align: left !important; border: 0; padding: 6px; }
+      #main #version + .table-scroll td:nth-child(2)::before { content: 'Released: '; font-weight: 600; }
+    }
+    @media (max-width: 850px) {
+      .title-actions { flex-wrap: wrap; overflow: visible; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1240,6 +1344,7 @@
           <a class="btn" href="https://github.com/shinyhealthtools/medmodr" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> See on GitHub</a>
           <a class="btn" href="#tutorial"><i class="fa-solid fa-circle-play"></i> Video tutorial</a>
           <a class="btn" href="#version"><i class="fa-solid fa-download"></i> Download</a>
+          <a class="btn" href="#offlineAnalysis"><i class="fa-solid fa-laptop"></i> Use MedModr offline</a>
           <a class="btn" href="#citation"><i class="fa-solid fa-quote-right"></i> Cite</a>
         </div>
       </div>
@@ -1648,6 +1753,11 @@ The application can also be downloaded from the following trusted repositories:
     <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub" class="repo-favicon">
     <span>GitHub</span>
   </a>
+</div>
+
+<div class="infobox" id="offlineAnalysis">
+  <div class="infobox-title">Offline Analysis</div>
+  <p>MedModr can be used offline without installation. Extract the downloaded ZIP file, open the extracted folder, and double-click "<code>index.html</code>" in any compatible web browser to begin your analysis. No internet connection or installation is required.</p>
 </div>
 
 <h2 id="citation">Citation</h2>
