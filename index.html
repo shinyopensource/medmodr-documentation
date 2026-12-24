@@ -806,11 +806,11 @@
     :root {
       --fs-base: 17px;
       --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
-      --brand-blue: #bf5b3a; --brand-blue-hi: #cf6a47; --brand-blue-lo: #a64b2d; --brand-blue-edge: #94412a;
+      --brand-blue: #a94e30; --brand-blue-hi: #b25435; --brand-blue-lo: #94412a; --brand-blue-edge: #823a24;
       --bg: #faf9f5; --bg2: #f4f2ea; --bg3: #ffffff; --surface: #ffffff;
       --border: #e3e0d3; --border2: #eeece3;
-      --text: #141413; --text2: #3d3c38; --text3: #6b6a63;
-      --link: #a64b2d; --link-visited: #7a4a8c;
+      --text: #141413; --text2: #3d3c38; --text3: #5c5b55;
+      --link: #99452a; --link-visited: #7a4a8c;
       --accent-soft: rgba(191, 91, 58, 0.09); --accent-glow: rgba(191, 91, 58, 0.30);
       --code-bg: #f1efe6; --row-hover: #f7f5ee; --infobox-bg: #f4f2ea; --th-bg: #f1efe6;
       --radius: 10px; --radius-sm: 6px;
@@ -978,8 +978,6 @@
       .header-right { flex-wrap: nowrap; margin-left: auto; }
     }
     @media (min-width: 1025px) and (max-width: 1439px) {
-      .support-label { display: none; }
-      #header .btn-support-header { padding: 8px 12px; }
       #header .search-box { width: 170px; }
       #header .search-box:focus-within { width: 210px; }
     }
@@ -1100,6 +1098,72 @@
     @media (max-width: 850px) {
       .title-actions { flex-wrap: wrap; overflow: visible; }
     }
+  
+    /* Support Development: always shown in words, on every screen */
+    #header .btn-support-header { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 1024px) {
+      #header { flex-wrap: wrap; row-gap: 8px; }
+      .header-right { flex-wrap: wrap; margin-left: auto; max-width: 100%; }
+      #header .btn-support-header { order: -1; }
+    }
+
+    /* Support pop-up */
+    .support-dialog { box-sizing: border-box; position: fixed; width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+      margin: auto; padding: 28px 24px; text-align: center; font: 16px/1.6 system-ui, sans-serif;
+      color: #1c1c1c; background: #fff; border: 1px solid #c9a227; border-radius: 10px; }
+    .support-dialog:focus { outline: none; }
+    .support-dialog::backdrop { background: rgba(15, 23, 42, .65); }
+    .support-dialog h2 { margin: 0 0 12px; padding: 0 0 8px; border: 0; border-bottom: 2px solid #ddd; font: 700 1.35rem/1.4 system-ui, sans-serif; color: #0b3d66; }
+    .support-dialog p { margin: 0 0 20px; text-align: center; }
+    .support-dialog .support-cta, .support-dialog .support-later { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 12px;
+      font: 600 1rem/1.4 system-ui, sans-serif; border: 1px solid #0b3d66; border-radius: 24px; cursor: pointer; text-decoration: none; }
+    .support-dialog .support-cta { background: #0b3d66; color: #fff !important; }
+    .support-dialog .support-later { background: transparent; color: #0b3d66; }
+    html[data-color="dark"] .support-dialog { background: #1e293b; color: #e6e6e6; }
+    html[data-color="dark"] .support-dialog h2, html[data-color="dark"] .support-dialog .support-later { color: #8cc4ee; }
+    @media print { .support-dialog { display: none !important; } }
+
+    /* Desktop: brand, tabs, search and Support Development on one line */
+    @media (min-width: 1025px) {
+      #header { flex-wrap: nowrap; align-items: center; gap: clamp(6px, 1vw, 16px); padding: 8px clamp(12px, 2vw, 32px); }
+      .header-titles { order: 0; flex: 0 0 auto; }
+      #header #topNav { order: 0; flex: 1 1 auto; width: auto; min-width: 0; margin: 0; border: 0; display: flex; justify-content: center; }
+      #header #topNav a { padding: 10px clamp(3px, .45vw, 8px); font-size: clamp(11px, .95vw, 14.4px); }
+      .header-right { order: 0; flex: 0 0 auto; gap: 8px; }
+      #header .search-box, #header .search-box:focus-within { width: clamp(100px, 10vw, 190px); }
+      #header .btn-support-header { padding: 7px clamp(7px, .8vw, 14px); font-size: clamp(11px, .95vw, 14px); }
+    }
+    #header .header-theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--link); cursor: pointer; font-size: 15px; }
+    #header .header-theme-toggle:hover { background: var(--accent-soft); }
+    #header .header-theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    @media (max-width: 1024px) { #header .header-theme-toggle { order: -1; } }
+    @media print { #header .header-theme-toggle { display: none; } }
+
+    /* Hamburger layouts: search, support and theme live in the menu only */
+    .mobile-nav-search { display: none; }
+    @media (max-width: 1024px) {
+      #header .header-search, #header .btn-support-header, #header .header-theme-toggle, #stickyNav .sticky-search { display: none; }
+      #header { flex-wrap: nowrap; }
+      .header-right { flex-wrap: nowrap; }
+      .mobile-nav-search { display: block; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+      .mobile-nav-search .search-box { width: 100%; box-sizing: border-box; height: 40px; }
+      #searchInput3 { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
+      #searchClear3 { display: none; border: 0; background: transparent; color: var(--text3); cursor: pointer; }
+      .search-box.has-text #searchClear3 { display: inline-block; }
+      #searchResults3 { display: none; max-height: 45vh; overflow-y: auto; margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; }
+      #searchResults3.open { display: block; }
+    }
+  
+    /* Readability on every screen */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    #main .title-actions .btn { font-size: max(13px, 0.9vw); }
+    .title-actions .btn { font-size: 13px; }
+    .badge, .ap-label, .sidebar-title, .sr-section, .search-count, .mobile-theme-label { font-size: max(12px, 0.8rem); }
+    .ap-radio.selected .ap-font-preview { color: var(--link); }
+    @media (max-width: 768px) {
+      #main p, #main li { text-align: left; }
+      #main .title-actions .btn { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -1126,12 +1190,13 @@
     <div class="header-search">
       <div class="search-box" id="searchBox1">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="text" id="searchInput" placeholder="Search documentation…" autocomplete="off" aria-label="Search documentation">
+        <input type="text" id="searchInput" placeholder="Search…" autocomplete="off" aria-label="Search documentation">
         <button type="button" id="searchClear" aria-label="Clear search">✕</button>
       </div>
       <div id="searchResults" role="listbox" aria-label="Search results"></div>
     </div>
-    <a href="https://buymeacoffee.com/mudasiribrahim30?status=1" target="_blank" rel="noopener" class="btn-support-header" id="supportLinkHeader" aria-label="Support Development" title="Support Development"><i class="fa-solid fa-heart" aria-hidden="true"></i><span class="support-label">Support Development</span></a>
+    <a href="https://buymeacoffee.com/mudasiribrahim30?status=1" target="_blank" rel="noopener" class="btn-support-header" id="supportLinkHeader" aria-label="Support Development" title="Support Development"><span class="support-label">Support Development</span></a>
+    <button type="button" class="header-theme-toggle" id="headerThemeToggle" aria-label="Switch to dark theme" title="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
   </div>
 </div>
 
@@ -1190,6 +1255,14 @@
   <div class="mobile-nav-header">
     <span>Menu</span>
     <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="mobile-nav-search">
+    <div class="search-box" id="searchBox3">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="text" id="searchInput3" placeholder="Search…" autocomplete="off" aria-label="Search documentation">
+      <button type="button" id="searchClear3" aria-label="Clear search">✕</button>
+    </div>
+    <div id="searchResults3" role="listbox" aria-label="Search results"></div>
   </div>
   <div class="mobile-nav-links">
     <a href="#overview">Overview</a>
@@ -1998,7 +2071,7 @@ Although the software has been fully tested, bugs and technical issues cannot al
   </div>
   <div class="footer-right">
     <span class="maintained-by">
-      Site is maintained by Mudasir Mohammed Ibrahim
+      Site is maintained by <a href="https://mudasiribrahim.github.io/gh/" target="_blank" rel="noopener" style="color:var(--link);text-decoration:underline">Mudasir Mohammed Ibrahim</a>
     </span>
   </div>
 </div>
@@ -2162,6 +2235,14 @@ function applyWidth(val) {
 function applyColor(val) {
   const effective = resolveColor(val);
   root.setAttribute('data-color', effective);
+  const toggle = document.getElementById('headerThemeToggle');
+  if (toggle) {
+    const dark = effective === 'dark';
+    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.querySelector('i').className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  }
   localStorage.setItem('mm-color', val);
   document.querySelectorAll('.ap-radio[data-ap="color"]').forEach(b => b.classList.toggle('selected', b.dataset.val === val));
 }
@@ -2171,6 +2252,10 @@ applyFont(savedFont);
 applyWeight(savedWeight);
 applyWidth(savedWidth);
 applyColor(savedColor);
+
+document.getElementById('headerThemeToggle').addEventListener('click', () => {
+  applyColor(root.getAttribute('data-color') === 'dark' ? 'light' : 'dark');
+});
 
 document.querySelectorAll('.ap-radio').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -2361,6 +2446,7 @@ if (document.fonts && document.fonts.ready) {
     function goTo(id) {
       const target = document.getElementById(id);
       if (!target) return;
+      if (box.closest('#mobileNavDrawer')) document.getElementById('mobileNavClose').click();
       resultsBox.classList.remove('open');
       box.classList.remove('has-text');
       input.value = '';
@@ -2431,6 +2517,7 @@ if (document.fonts && document.fonts.ready) {
 
   wireSearchBox('searchInput', 'searchClear', 'searchResults');
   wireSearchBox('searchInput2', 'searchClear2', 'searchResults2');
+  wireSearchBox('searchInput3', 'searchClear3', 'searchResults3');
 })();
 </script>
 
@@ -2747,5 +2834,22 @@ if (document.fonts && document.fonts.ready) {
 })();
 </script>
 
+
+<dialog class="support-dialog" id="supportDialog" tabindex="-1" aria-labelledby="supportTitle">
+  <h2 id="supportTitle">Support application development</h2>
+  <p>MedModr is a free, open-source application for mediation, moderation and conditional process analysis. Your contribution helps fund its continued development, maintenance and new features.</p>
+  <a class="support-cta" href="https://buymeacoffee.com/mudasiribrahim30?status=1" target="_blank" rel="noopener" data-close>Support Development</a>
+  <button type="button" class="support-later" data-close>Maybe later</button>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('supportDialog');
+  if (!d.showModal) return;
+  d.addEventListener('click', function (e) {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  });
+  window.addEventListener('load', function () { setTimeout(function () { d.showModal(); d.focus(); }, 1200); });
+})();
+</script>
 </body>
 </html>
