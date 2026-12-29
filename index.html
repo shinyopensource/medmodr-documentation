@@ -384,6 +384,7 @@
     .repo-icon-link:hover { text-decoration: none; background: var(--accent-soft); color: var(--brand-blue); border-color: var(--brand-blue); }
     .repo-favicon { width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }
     .repo-icon-link[href*="figshare"] .repo-favicon { filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(748%) hue-rotate(175deg) brightness(92%) contrast(101%); }
+    .repo-icon-link[href*="10.17632"] .repo-favicon { filter: brightness(0) saturate(100%) invert(12%) sepia(75%) saturate(4000%) hue-rotate(345deg) brightness(95%) contrast(95%); }
     .repo-icon-link[href*="osf"] .repo-favicon { filter: brightness(0) saturate(100%) invert(29%) sepia(69%) saturate(1420%) hue-rotate(192deg) brightness(92%) contrast(101%); }
     .repo-icon-link[href*="zenodo"] .repo-favicon { filter: brightness(0) saturate(100%) invert(35%) sepia(89%) saturate(2486%) hue-rotate(229deg) brightness(99%) contrast(92%); }
     .repo-icon-link[href*="github"] .repo-favicon { filter: brightness(0); }
@@ -1109,18 +1110,18 @@
 
     /* Support pop-up */
     .support-dialog { box-sizing: border-box; position: fixed; width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
-      margin: auto; padding: 28px 24px; text-align: center; font: 16px/1.6 system-ui, sans-serif;
-      color: #1c1c1c; background: #fff; border: 1px solid #c9a227; border-radius: 10px; }
+      margin: auto; padding: 28px 24px; text-align: center; font: var(--fs-base)/1.6 var(--font-body);
+      color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
     .support-dialog:focus { outline: none; }
     .support-dialog::backdrop { background: rgba(15, 23, 42, .65); }
-    .support-dialog h2 { margin: 0 0 12px; padding: 0 0 8px; border: 0; border-bottom: 2px solid #ddd; font: 700 1.35rem/1.4 system-ui, sans-serif; color: #0b3d66; }
-    .support-dialog p { margin: 0 0 20px; text-align: center; }
-    .support-dialog .support-cta, .support-dialog .support-later { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 12px;
-      font: 600 1rem/1.4 system-ui, sans-serif; border: 1px solid #0b3d66; border-radius: 24px; cursor: pointer; text-decoration: none; }
-    .support-dialog .support-cta { background: #0b3d66; color: #fff !important; }
-    .support-dialog .support-later { background: transparent; color: #0b3d66; }
-    html[data-color="dark"] .support-dialog { background: #1e293b; color: #e6e6e6; }
-    html[data-color="dark"] .support-dialog h2, html[data-color="dark"] .support-dialog .support-later { color: #8cc4ee; }
+    .support-dialog h2 { margin: 0 0 12px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--border); font: 600 1.35em/1.4 var(--font-heading); color: var(--text); }
+    .support-dialog p { margin: 0 0 20px; text-align: center; color: var(--text2); }
+    .support-dialog .support-cta, .support-dialog .support-later { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 10px 12px;
+      font: 500 1em/1.4 var(--font-body); border-radius: 10px; cursor: pointer; text-decoration: none; }
+    .support-dialog .support-cta { background: var(--brand-blue); border: 1px solid var(--brand-blue-lo, var(--brand-blue)); color: #fff !important; }
+    .support-dialog .support-cta:hover { background: var(--brand-blue-lo, var(--brand-blue)); text-decoration: none; }
+    .support-dialog .support-later { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .support-dialog .support-later:hover { background: var(--bg2); border-color: var(--text3); }
     @media print { .support-dialog { display: none !important; } }
 
     /* Desktop: brand, tabs, search and Support Development on one line */
@@ -1814,6 +1815,10 @@ The application can also be downloaded from the following trusted repositories:
     <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/figshare.svg" alt="Figshare" class="repo-favicon">
     <span>Figshare</span>
   </a>
+  <a href="https://doi.org/10.17632/zt2ktxdgp8.1" target="_blank" rel="noopener" class="repo-icon-link" aria-label="Mendeley Data">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mendeley.svg" alt="Mendeley Data" class="repo-favicon">
+    <span>Mendeley Data</span>
+  </a>
   <a href="https://doi.org/10.17605/OSF.IO/M95HP" target="_blank" rel="noopener" class="repo-icon-link" aria-label="OSF">
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="repo-favicon"><title>OSF</title><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.2 7.2c.663 0 1.2.537 1.2 1.2s-.537 1.2-1.2 1.2-1.2-.537-1.2-1.2.537-1.2 1.2-1.2zm-2.4 4.8h4.8v4.8h-4.8V12zm-2.4-2.4h2.4v7.2H8.4V9.6z"/></svg>
     <span>OSF</span>
@@ -1822,7 +1827,7 @@ The application can also be downloaded from the following trusted repositories:
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="repo-favicon"><title>Zenodo</title><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.8c3.976 0 7.2 3.224 7.2 7.2s-3.224 7.2-7.2 7.2S4.8 15.976 4.8 12 8.024 4.8 12 4.8zm0 2.4c-2.651 0-4.8 2.149-4.8 4.8s2.149 4.8 4.8 4.8 4.8-2.149 4.8-4.8-2.149-4.8-4.8-4.8z"/></svg>
     <span>Zenodo</span>
   </a>
-  <a href="https://github.com/shinyhealthtools/medmodr" target="_blank" rel="noopener" class="repo-icon-link">
+  <a href="https://github.com/shinyhealthtools/medmodr/releases" target="_blank" rel="noopener" class="repo-icon-link">
     <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub" class="repo-favicon">
     <span>GitHub</span>
   </a>
